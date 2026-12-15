@@ -367,7 +367,7 @@ function selectedTranscriptionLanguage(): string {
 
 async function postAudioForFlow(audioBlob: Blob): Promise<TranscribeFlowResponse> {
   const formData = new FormData()
-  formData.append('file', audioBlob, inferAudioFilename(audioBlob.type))
+  formData.append('audio', audioBlob, inferAudioFilename(audioBlob.type))
   const lang = selectedTranscriptionLanguage()
   if (lang) {
     formData.append('language', lang)
