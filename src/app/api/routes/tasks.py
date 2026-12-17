@@ -60,7 +60,7 @@ def update_task(task_id: int,payload: TaskUpdate) -> Task:
     updates = payload.model_dump(exclude_unset=True)
     task.update(updates)
 
-    return tasks
+    return task
 
 
 @router.delete("/{task_id}")
